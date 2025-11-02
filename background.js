@@ -1,4 +1,4 @@
-const GENIUS_TOKEN = "L17p4-IZSoJUBxB0f3RjagFzn0st3ewKpFZkR5kWgOYsdHhI0J1sk87_r8MFDYp16VeNnxOZrrVo0fxsQNewRA";
+
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.type === "getLyrics") {
@@ -8,7 +8,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     
     fetch(`https://api.genius.com/search?q=${encodeURIComponent(artist + " " + title)}`, {
       headers: {
-        Authorization: `Bearer ${GENIUS_TOKEN}`
+        Authorization: `Bearer ${"L17p4-IZSoJUBxB0f3RjagFzn0st3ewKpFZkR5kWgOYsdHhI0J1sk87_r8MFDYp16VeNnxOZrrVo0fxsQNewRA"}`
       }
     })
       .then(res => res.json())
