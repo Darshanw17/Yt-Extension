@@ -8,7 +8,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     
     fetch(`https://api.genius.com/search?q=${encodeURIComponent(artist + " " + title)}`, {
       headers: {
-        Authorization: `Bearer ${"L17p4-IZSoJUBxB0f3RjagFzn0st3ewKpFZkR5kWgOYsdHhI0J1sk87_r8MFDYp16VeNnxOZrrVo0fxsQNewRA"}`
+        Authorization: `Bearer ${process.env.GENIUS_ACCESS_TOKEN}`
       }
     })
       .then(res => res.json())
@@ -21,7 +21,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
           sendResponse({ lyrics: "No lyrics found on Genius." });
         }
       })
-      .catch(() => sendResponse({ lyrics: "Error fetching from Genius API." }));
+      .catch((error) => sendResponse({err:error?.message || "Some went wrong!"}));
 
     return true; 
   }
