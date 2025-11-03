@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Auto Lyrics Sidebar",
+  "version": "1.0",
+  "description": "Automatically shows lyrics beside YouTube music videos.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://api.genius.com/*","http://127.0.0.1/*","http://localhost/*"],
+  "background": {
+    "service_worker": "background.js" , 
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ]
+  
+
+}
